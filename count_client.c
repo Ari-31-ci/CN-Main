@@ -9,26 +9,6 @@
 #define MAX_DATA 50
 #define MAX_STREAM 2048
 
-int send_all(int socket, const void *buffer, int length)
-{
-    int sent = 0;
-
-    while (sent < length)
-    {
-        int n = send(socket,
-                     (const char *)buffer + sent,
-                     length - sent,
-                     0);
-
-        if (n <= 0)
-            return -1;
-
-        sent += n;
-    }
-
-    return 0;
-}
-
 int main()
 {
     int clientSocket;
