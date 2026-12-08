@@ -1,0 +1,147 @@
+# ==========================================
+# 1. TRACEROUTE / TRACEPATH
+# ==========================================
+
+sudo apt install traceroute
+traceroute google.com
+traceroute -n google.com
+traceroute -m 5 google.com
+
+tracepath google.com
+
+
+# ==========================================
+# 2. MTR (MY TRACEROUTE)
+# ==========================================
+
+sudo apt install mtr
+mtr google.com
+mtr -n google.com
+mtr -r -c 10 google.com
+
+
+# ==========================================
+# 3. IFTOP
+# ==========================================
+
+sudo apt install iftop
+sudo iftop
+sudo iftop -i eth0
+sudo iftop -n
+sudo iftop -P
+
+
+# ==========================================
+# 4. NETSTAT
+# ==========================================
+
+sudo apt install net-tools
+netstat -a
+netstat -l
+netstat -t
+netstat -u
+sudo netstat -tulnp
+netstat -r
+
+
+# ==========================================
+# 5. TCPDUMP
+# ==========================================
+
+sudo apt install tcpdump
+sudo tcpdump
+sudo tcpdump -i any
+sudo tcpdump tcp
+sudo tcpdump udp
+sudo tcpdump host 192.168.1.10
+sudo tcpdump port 80
+sudo tcpdump -i any -c 10
+sudo tcpdump -i any -w capture.pcap
+sudo tcpdump -r capture.pcap
+
+
+# ==========================================
+# 6. SSH (SECURE SHELL)
+# ==========================================
+
+sudo apt install openssh-client openssh-server
+
+sudo systemctl start ssh
+sudo systemctl status ssh
+
+ssh username@192.168.1.10
+ssh -p 2222 username@192.168.1.10
+ssh username@192.168.1.10 "ls"
+
+scp file.txt username@192.168.1.10:/home/username/
+
+
+# ==========================================
+# 7. NMAP (NETWORK MAPPER)
+# ==========================================
+
+sudo apt install nmap
+nmap 127.0.0.1
+nmap 192.168.1.10
+nmap 192.168.1.1-20
+nmap -p 80,443 192.168.1.10
+nmap -p- 192.168.1.10
+nmap -sV 192.168.1.10
+sudo nmap -O 192.168.1.10
+nmap -sn 192.168.1.0/24
+
+
+# ==========================================
+# 8. IPTABLES (FIREWALL)
+# ==========================================
+
+sudo apt install iptables
+
+# Display firewall rules
+sudo iptables -L -n -v
+
+# Allow incoming SSH traffic
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+
+# Allow incoming HTTP traffic
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
+# Block traffic from an IP
+sudo iptables -A INPUT -s 192.168.1.10 -j DROP
+
+# Delete a rule
+sudo iptables -D INPUT -p tcp --dport 80 -j ACCEPT
+
+# Flush all rules
+sudo iptables -F
+
+
+# ==========================================
+# 9. NFTABLES (MODERN FIREWALL)
+# ==========================================
+
+sudo apt install nftables
+
+# Display firewall rules
+sudo nft list ruleset
+
+# Create table
+sudo nft add table inet myfilter
+
+# Create input chain
+sudo nft 'add chain inet myfilter input { type filter hook input priority 0; policy accept; }'
+
+# Allow SSH traffic
+sudo nft add rule inet myfilter input tcp dport 22 accept
+
+# Allow HTTP traffic
+sudo nft add rule inet myfilter input tcp dport 80 accept
+
+# Block traffic from an IP
+sudo nft add rule inet myfilter input ip saddr 192.168.1.10 drop
+
+# Display rules
+sudo nft list ruleset
+
+# Delete table
+sudo nft delete table inet myfilter
