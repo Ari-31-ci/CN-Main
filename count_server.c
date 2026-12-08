@@ -9,26 +9,6 @@
 #define PORT 8081
 #define MAX_STREAM 2048
 
-int recv_all(int socket, void *buffer, int length)
-{
-    int received = 0;
-
-    while (received < length)
-    {
-        int n = recv(socket,
-                     (char *)buffer + received,
-                     length - received,
-                     0);
-
-        if (n <= 0)
-            return -1;
-
-        received += n;
-    }
-
-    return 0;
-}
-
 int main()
 {
     int serverSocket;
